@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+    font-weight: 400;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display text-ink;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection { @apply bg-azure-200 text-ink; }
+
+  :focus-visible {
+    outline: 2px solid #1D4ED8;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page { @apply max-w-8xl mx-auto px-5 sm:px-8 lg:px-16; }
+
+  /* Clean modern pill eyebrow tag */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-azure-50 border border-azure-200 px-3.5 py-1
+           text-[11.5px] font-semibold uppercase tracking-[0.08em] text-azure-700;
+  }
+  .eyebrow-light {
+    @apply bg-white/15 border-white/25 text-gold-300 backdrop-blur-md;
+  }
+
+  /* Subtle modern accent divider */
+  .ornament {
+    @apply flex items-center gap-2 text-azure-600;
+  }
+  .ornament::before {
+    content: "";
+    @apply h-1 w-8 rounded-full bg-gradient-to-r from-azure-700 to-azure-500;
+  }
+  .ornament::after {
+    content: "";
+    @apply h-1 w-2 rounded-full bg-gold-500;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-gradient-to-r from-azure-700 to-azure-500 text-white px-7 py-3.5
+           rounded-full text-[14px] font-semibold tracking-normal
+           shadow-[0_10px_25px_-10px_rgba(29,78,216,0.45)]
+           transition-all duration-300 hover:from-azure-800 hover:to-azure-600 hover:-translate-y-0.5 hover:shadow-lift active:translate-y-0;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 bg-ink text-white px-7 py-3.5
+           rounded-full text-[14px] font-semibold tracking-normal
+           transition-all duration-300 hover:bg-azure-800 hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-slate-300 bg-white text-ink px-7 py-3.5
+           rounded-full text-[14px] font-semibold tracking-normal
+           transition-all duration-300 hover:border-azure-600 hover:text-azure-700 hover:bg-azure-50/50 active:scale-[0.99];
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 border border-white/40 bg-white/10 backdrop-blur-md text-white px-7 py-3.5
+           rounded-full text-[14px] font-semibold tracking-normal
+           transition-all duration-300 hover:bg-white hover:text-ink active:scale-[0.99];
+  }
+
+  .link-more {
+    @apply inline-flex items-center gap-1.5 text-[13.5px] font-semibold
+           text-azure-600 transition-colors hover:text-azure-700;
+  }
+
+  .field {
+    @apply w-full border border-slate-200 rounded-xl px-4 py-3 text-[15px] bg-white text-ink
+           placeholder:text-slate-400 focus:border-azure-500 focus:ring-4 focus:ring-azure-500/10 outline-none transition-all;
+  }
+
+  .field-label {
+    @apply block text-[13px] font-semibold text-slate-700 mb-1.5;
+  }
+
+  /* Card image that zooms smoothly inside .card-hover */
+  .card-img {
+    @apply w-full h-full object-cover bg-slate-100 transition-transform duration-700 ease-out;
+  }
+  .card-hover:hover .card-img { transform: scale(1.05); }
+
+  /* Smooth CSS-grid accordion */
+  .accordion-grid {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .accordion-grid[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+  .accordion-inner {
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  .veil-bottom {
+    background: linear-gradient(to top, rgba(15,23,42,0.88) 0%, rgba(15,23,42,0.38) 50%, rgba(15,23,42,0.04) 100%);
+  }
+  .veil-full {
+    background: linear-gradient(to top, rgba(15,23,42,0.85) 0%, rgba(15,23,42,0.45) 50%, rgba(15,23,42,0.55) 100%);
+  }
+}
+
+/* Masonry gallery via CSS columns */
+.masonry { column-gap: 1.25rem; }
+.masonry > * { break-inside: avoid; margin-bottom: 1.25rem; }
+
+/* Horizontal snap scroller */
+.snap-row { scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.snap-row > * { scroll-snap-align: start; }
+.snap-row::-webkit-scrollbar { height: 0; }
+
+/* Hide scrollbar but keep scrolling */
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
